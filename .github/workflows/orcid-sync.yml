@@ -2,16 +2,27 @@ name: ORCID Sync
 
 on:
   schedule:
-    - cron: "0 3 * * 0"
+    - cron: "17 3 * * 0"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview changes without committing or publishing
+        type: boolean
+        default: true
+
+concurrency:
+  group: orcid-sync-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sync:
+    if: ${{ github.ref_name == github.event.repository.default_branch || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
+      - name: Test publication sync
+        run: python -m unittest discover -s scripts
+
       - name: Sync ORCID
         env:
           ORCID_ID: "0000-0002-0546-5857"
@@ -33,24 +47,38 @@ jobs:
             --orcid "$ORCID_ID" \
             --bib-file publications/publications.bib \
             --publications-dir publications \
-            --full
+            --no-qmd
 
-      - name: Regenerate QMD files
+      - name: Generate missing publication pages
         run: |
+          if git diff --quiet -- publications/publications.bib; then
+            echo "No new bibliography entries."
+            exit 0
+          fi
           python scripts/parsePubs.py \
             --bib publications/publications.bib \
             --out-dir publications \
-            --include-preprints
+            --include-preprints \
+            --preserve-existing
+
+      - name: Preview changes
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          git status --short -- publications
+          git diff --stat -- publications
+          git diff -- publications/publications.bib | grep -E '^\+([[:space:]]*doi[[:space:]]|@)' || true
 
       - name: Commit changes
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
         id: commit
         run: |
-          if git status --porcelain | grep -q .; then
+          if [ -n "$(git status --porcelain -- publications)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add publications/publications.bib publications publications/preprints
+            git add -- publications
             git commit -m "chore: sync ORCID publications"
             git push
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No changes to commit."
@@ -63,3 +91,5 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/publish.yml
+    with:
+      source_ref: ${{ needs.sync.outputs.sha }}
