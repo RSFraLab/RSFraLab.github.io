@@ -1,9 +1,7 @@
 import argparse
 from pathlib import Path
 
-import bibtexparser
-from bibtexparser.bibdatabase import BibDatabase
-from bibtexparser.bwriter import BibTexWriter
+from bibtex_io import read_entries, write_entries
 
 
 def entry_key(entry: dict) -> str:
@@ -18,8 +16,7 @@ def entry_key(entry: dict) -> str:
 def load_bib(path: Path) -> list:
     if not path.exists():
         return []
-    with path.open("r", encoding="utf-8") as f:
-        return bibtexparser.load(f).entries
+    return read_entries(path)
 
 
 def main() -> None:
@@ -35,17 +32,26 @@ def main() -> None:
             if key not in merged:
                 merged[key] = entry
 
-    db = BibDatabase()
-    db.entries = list(merged.values())
-
-    writer = BibTexWriter()
-    writer.order_entries_by = None
+    entries = []
+    reserved = {entry["ID"] for entry in merged.values()}
+    used = set()
+    for entry in merged.values():
+        base = entry["ID"]
+        key = base
+        index = 2
+        while key in used:
+            key = f"{base}-{index}"
+            index += 1
+            while key in reserved:
+                key = f"{base}-{index}"
+                index += 1
+        used.add(key)
+        entries.append({**entry, "ID": key})
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8") as f:
-        f.write(writer.write(db))
+    out_path.write_text(write_entries(entries), encoding="utf-8")
 
-    print(f"Wrote {len(db.entries)} entries to {out_path}.")
+    print(f"Wrote {len(entries)} entries to {out_path}.")
 
 
 if __name__ == "__main__":
