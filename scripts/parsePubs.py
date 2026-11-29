@@ -2,7 +2,7 @@ import argparse
 import re
 from pathlib import Path
 
-import bibtexparser
+from bibtex_io import read_entries
 
 
 def slugify(value: str) -> str:
@@ -201,6 +201,11 @@ def main() -> None:
         action="store_true",
         help="Include preprints in the publications list (default is to skip).",
     )
+    parser.add_argument(
+        "--preserve-existing",
+        action="store_true",
+        help="Only create missing QMD files; do not overwrite or delete existing pages.",
+    )
     args = parser.parse_args()
 
     bib_path = Path(args.bib)
@@ -210,15 +215,13 @@ def main() -> None:
     if args.include_preprints:
         preprints_dir.mkdir(parents=True, exist_ok=True)
 
-    with bib_path.open("r", encoding="utf-8") as bibtex_file:
-        bib_database = bibtexparser.load(bibtex_file)
+    entries = read_entries(bib_path)
 
-    all_ids = []
     generated_ids = []
     generated_preprint_ids = []
 
     supplements_by_base = {}
-    for entry in bib_database.entries:
+    for entry in entries:
         doi = (entry.get("doi") or "").lower()
         if is_supplement(entry) and doi:
             base = base_doi_from_supplement(doi)
@@ -245,7 +248,7 @@ def main() -> None:
     best_by_doi = {}
     non_doi_entries = []
 
-    for entry in bib_database.entries:
+    for entry in entries:
         doi = (entry.get("doi") or "").lower()
         if doi:
             current = best_by_doi.get(doi)
@@ -258,7 +261,6 @@ def main() -> None:
 
     for entry in selected_entries:
         entry_id = sanitize_id(entry.get("ID", ""))
-        all_ids.append(entry_id)
 
         if is_conference_abstract(entry):
             continue
@@ -275,9 +277,10 @@ def main() -> None:
             generated_ids.append(entry_id)
             out_path = out_dir / f"{entry_id}.qmd"
 
-        doi = (entry.get("doi") or "").lower()
+        if args.preserve_existing and out_path.exists():
+            continue
 
-        # out_path assigned above based on preprint status
+        doi = (entry.get("doi") or "").lower()
 
         supplement_link = ""
         if doi:
@@ -304,17 +307,18 @@ def main() -> None:
 
         write_qmd(out_path, qmd_entry)
 
-    for qmd in out_dir.glob("*.qmd"):
-        if qmd.stem not in set(generated_ids):
-            qmd.unlink()
-
-    if args.include_preprints:
-        for qmd in preprints_dir.glob("*.qmd"):
-            if qmd.stem not in set(generated_preprint_ids):
+    if not args.preserve_existing:
+        for qmd in out_dir.glob("*.qmd"):
+            if qmd.stem not in set(generated_ids):
                 qmd.unlink()
-    elif preprints_dir.exists():
-        for qmd in preprints_dir.glob("*.qmd"):
-            qmd.unlink()
+
+        if args.include_preprints:
+            for qmd in preprints_dir.glob("*.qmd"):
+                if qmd.stem not in set(generated_preprint_ids):
+                    qmd.unlink()
+        elif preprints_dir.exists():
+            for qmd in preprints_dir.glob("*.qmd"):
+                qmd.unlink()
 
     print(f"Wrote {len(generated_ids)} QMD files to {out_dir}.")
     if args.include_preprints:

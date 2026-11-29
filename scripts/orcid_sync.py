@@ -2,20 +2,15 @@ import argparse
 import html
 import os
 import re
-from collections import defaultdict
+import sys
 from pathlib import Path
 from typing import Optional
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
-try:
-    import bibtexparser
-    from bibtexparser.bibdatabase import BibDatabase
-    from bibtexparser.bwriter import BibTexWriter
-except Exception:  # pragma: no cover
-    bibtexparser = None
-    BibDatabase = None
-    BibTexWriter = None
+from bibtex_io import read_entries, write_entries
 
 ORCID_API = "https://pub.orcid.org/v3.0"
 CROSSREF_API = "https://api.crossref.org/works"
@@ -44,23 +39,10 @@ def load_existing_dois(publications_dir: Path) -> set:
             continue
         for line in content.splitlines():
             if line.lower().startswith("doi:"):
-                doi = line.split(":", 1)[1].strip().strip('"')
+                doi = line.split(":", 1)[1].strip().strip("\"'")
                 if doi:
                     dois.add(doi.lower())
                 break
-    return dois
-
-
-def load_bib_dois(bib_path: Optional[Path]) -> set:
-    if not bib_path or not bib_path.exists() or bibtexparser is None:
-        return set()
-    with bib_path.open("r", encoding="utf-8") as f:
-        bib_database = bibtexparser.load(f)
-    dois = set()
-    for entry in bib_database.entries:
-        doi = entry.get("doi", "")
-        if doi:
-            dois.add(doi.lower())
     return dois
 
 
@@ -87,9 +69,12 @@ def extract_dois(works: dict) -> dict:
 
 
 def fetch_crossref(doi: str) -> dict:
-    response = requests.get(f"{CROSSREF_API}/{doi}", timeout=30)
-    response.raise_for_status()
-    return response.json().get("message", {})
+    retries = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
+    with requests.Session() as session:
+        session.mount("https://", HTTPAdapter(max_retries=retries))
+        response = session.get(f"{CROSSREF_API}/{doi}", timeout=30)
+        response.raise_for_status()
+        return response.json().get("message", {})
 
 
 def fetch_unpaywall(doi: str, email: str) -> dict:
@@ -99,7 +84,7 @@ def fetch_unpaywall(doi: str, email: str) -> dict:
 
 
 def build_record(message: dict, doi: str, orcid_type: str = "") -> dict:
-    title = (message.get("title") or [""])[0]
+    title = strip_jats((message.get("title") or [""])[0])
     container = (message.get("container-title") or [""])[0]
     issued = message.get("issued", {}).get("date-parts", [[""]])[0]
     year = issued[0] if issued else ""
@@ -126,6 +111,9 @@ def build_record(message: dict, doi: str, orcid_type: str = "") -> dict:
         "author_bib": author_bib,
         "type": "article",
         "year": year,
+        "volume": message.get("volume"),
+        "number": message.get("issue"),
+        "pages": message.get("page"),
         "publication": container,
         "doi": doi,
         "materials": "",
@@ -182,7 +170,7 @@ def write_qmd(path: Path, record: dict) -> None:
 
 def build_bib_entry(record: dict) -> dict:
     entry_id = Path(record.get("_filename", "")).stem
-    return {
+    entry = {
         "ENTRYTYPE": "article",
         "ID": entry_id,
         "title": record.get("title", ""),
@@ -193,6 +181,10 @@ def build_bib_entry(record: dict) -> dict:
         "abstract": record.get("abstract", ""),
         "orcid_type": record.get("orcid_type", ""),
     }
+    for field in ("volume", "number", "pages", "materials"):
+        if record.get(field):
+            entry[field] = str(record[field])
+    return entry
 
 
 def main() -> None:
@@ -225,18 +217,20 @@ def main() -> None:
     if not args.orcid:
         raise SystemExit("Missing ORCID iD. Pass --orcid or set ORCID_ID.")
 
-    if not args.no_bib and bibtexparser is None:
-        raise SystemExit("Missing dependency: bibtexparser. Install with 'pip install bibtexparser'.")
-
     publications_dir = Path(args.publications_dir)
     pdf_dir = Path(args.pdf_dir)
     bib_path = None if args.no_bib else Path(args.bib_file)
     publications_dir.mkdir(parents=True, exist_ok=True)
 
     existing_dois = set()
+    used_ids = set()
     if not args.full:
         existing_dois = load_existing_dois(publications_dir)
-        existing_dois |= load_bib_dois(bib_path)
+        used_ids.update(qmd.stem.lower() for qmd in publications_dir.rglob("*.qmd"))
+        if bib_path and bib_path.exists():
+            entries = read_entries(bib_path)
+            existing_dois.update(e["doi"].strip().lower() for e in entries if e.get("doi"))
+            used_ids.update(slugify(e["ID"]) or "publication" for e in entries)
     works = get_orcid_works(args.orcid)
     doi_map = extract_dois(works)
 
@@ -246,10 +240,23 @@ def main() -> None:
             continue
         try:
             message = fetch_crossref(doi)
-        except Exception:
+        except requests.HTTPError as exc:
+            if exc.response is None or exc.response.status_code != 404:
+                raise
+            print(f"Skipping DOI {doi}: not indexed by Crossref.", file=sys.stderr)
+            continue
+        if not message.get("title"):
+            print(f"Skipping DOI {doi}: no title in Crossref metadata.", file=sys.stderr)
             continue
         record = build_record(message, doi, orcid_type)
-        filename = choose_filename(record)
+        base = Path(choose_filename(record)).stem
+        key = base
+        index = 2
+        while key in used_ids:
+            key = f"{base}-{index}"
+            index += 1
+        used_ids.add(key)
+        filename = f"{key}.qmd"
         record["_filename"] = filename
 
         materials = resolve_materials(record, args.materials_template, args.unpaywall_email)
@@ -278,22 +285,15 @@ def main() -> None:
         print(f"Total new records: {len(new_records)}")
         return
 
-    if not args.no_bib and bib_path is not None:
+    if bib_path is not None and (new_records or args.full):
         bib_path.parent.mkdir(parents=True, exist_ok=True)
+        additions = write_entries([build_bib_entry(record) for record in new_records])
         if not args.full and bib_path.exists():
-            with bib_path.open("r", encoding="utf-8") as f:
-                bib_database = bibtexparser.load(f)
+            # Keep existing entries, comments, and formatting byte-for-byte.
+            with bib_path.open("a", encoding="utf-8", newline="") as f:
+                f.write("\n\n" + additions)
         else:
-            bib_database = BibDatabase()
-            bib_database.entries = []
-
-        for record in new_records:
-            bib_database.entries.append(build_bib_entry(record))
-
-        writer = BibTexWriter()
-        writer.order_entries_by = None
-        with bib_path.open("w", encoding="utf-8") as f:
-            f.write(writer.write(bib_database))
+            bib_path.write_text(additions, encoding="utf-8")
 
     if not args.no_qmd:
         for record in new_records:
