@@ -6,36 +6,29 @@ https://rsfralab.github.io/
 
 This site can generate new publication entries directly from ORCID and Crossref.
 
-### One-time setup
-
-- Install Python dependencies: `pip install requests bibtexparser`
-
 ### Sync new publications
 
-```
-python scripts/orcid_sync.py --orcid YOUR-ORCID-ID --full
-```
-
-This will:
-
-- Read your ORCID works
-- Pull metadata from Crossref using DOIs
-- Rebuild publications/publications.bib from ORCID
-- Optionally create QMD files under publications/ (unless --no-qmd)
-
-### ORCID-only workflow
-
-Use ORCID as the single source of truth and regenerate the BibTeX each time:
+Install the repository's Python dependencies:
 
 ```
-python scripts/orcid_sync.py --orcid YOUR-ORCID-ID --full
+python -m pip install -r requirements.txt
 ```
 
-To skip QMD creation:
+The weekly **ORCID Sync** action adds previously unseen DOIs from ORCID and
+Crossref without rewriting existing citations or publication pages. To preview
+it on GitHub, choose **Actions → ORCID Sync → Run workflow** and leave
+**Preview changes without committing or publishing** checked.
+
+To run the same publication update locally:
 
 ```
-python scripts/orcid_sync.py --orcid YOUR-ORCID-ID --full --no-qmd
+python scripts/orcid_sync.py --orcid YOUR-ORCID-ID --no-qmd
+python scripts/parsePubs.py --include-preprints --preserve-existing
 ```
+
+Pass `--dry-run` to the first command to inspect candidate records without
+appending to the bibliography. Do not use `--full` on the site's curated
+bibliography: that option rebuilds it from ORCID.
 
 ### Preprints
 
