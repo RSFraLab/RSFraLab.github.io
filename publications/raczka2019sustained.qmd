@@ -1,0 +1,18 @@
+---
+title: 'Sustained Nonphotochemical Quenching Shapes the Seasonal Pattern of Solar‐Induced Fluorescence at a High‐Elevation Evergreen Forest'
+author: 'Raczka, Brett and Porcar‐Castell, A. and Magney, T. and Lee, J. E. and Köhler, P. and Frankenberg, C. and Grossmann, K. and Logan, B. A. and Stutz, J. and Blanken, P. D. and Burns, S. P. and Duarte, H. and Yang, X. and Lin, J. C. and Bowling, D. R.'
+type: 'journal-article'
+year: 2019
+publication: 'Journal of Geophysical Research: Biogeosciences'
+doi: '10.1029/2018jg004883'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+aliases:
+  - /publications/preprints/raczka2019sustained.html
+toc: false
+---
+
+## Abstract
+
+The authors incorporated sustained nonphotochemical quenching into a vegetation model and compared the modeled seasonal fluorescence cycle with tower and satellite observations at a high-elevation evergreen forest. Including sustained quenching improved agreement with the observed seasonal cycle.

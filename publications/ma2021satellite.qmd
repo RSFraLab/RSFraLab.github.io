@@ -1,0 +1,14 @@
+---
+title: 'Satellite Constraints on the Latitudinal Distribution and Temperature Sensitivity of Wetland Methane Emissions'
+author: 'Ma, Shuang and Worden, John R. and Bloom, A. Anthony and Zhang, Yuzhong and Poulter, Benjamin and Cusworth, Daniel H. and Yin, Yi and Pandey, Sudhanshu and Maasakkers, Joannes D. and Lu, Xiao and Shen, Lu and Sheng, Jianxiong and Frankenberg, Christian and Miller, Charles E. and Jacob, Daniel J.'
+type: 'journal-article'
+year: 2021
+publication: 'AGU Advances'
+doi: '10.1029/2021av000408'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2021av000408)

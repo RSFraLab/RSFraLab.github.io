@@ -1,0 +1,16 @@
+---
+title: 'A deep learning-driven emission estimator utilizing a mixture of experts for local wind speed situations applied to high-resolution methane imagery'
+author: 'Plewa, Thomas and Butz, André and Frankenberg, Christian and Thorpe, Andrew K. and Matheou, Georgios and Marshall, Julia'
+type: 'journal-article'
+year: 2026
+publication: 'Atmospheric Measurement Techniques'
+doi: '10.5194/amt-19-7815-2026'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: A mixture-of-experts neural network estimates methane point-source emission rates from high-resolution imagery without requiring local wind measurements. On synthetic scenes built from large-eddy simulations and AVIRIS-NG backgrounds, mean absolute percentage error was 5.65% for emission rates above 100 kg/h, a 40% improvement over earlier approaches.

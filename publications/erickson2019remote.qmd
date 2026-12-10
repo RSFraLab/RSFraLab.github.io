@@ -1,0 +1,14 @@
+---
+title: 'Remote Sensing of Chlorophyll Fluorescence in the Ocean Using Imaging Spectrometry: Toward a Vertical Profile of Fluorescence'
+author: 'Erickson, Z. K. and Frankenberg, C. and Thompson, D. R. and Thompson, A. F. and Gierach, M.'
+type: 'journal-article'
+year: 2019
+publication: 'Geophysical Research Letters'
+doi: '10.1029/2018gl081273'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2018gl081273)
