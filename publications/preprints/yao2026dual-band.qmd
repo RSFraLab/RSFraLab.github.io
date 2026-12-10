@@ -1,0 +1,16 @@
+---
+title: 'Dual-band information helps constrain canopy water content and temperature retrievals from vegetation optical depth'
+author: 'Yao, Yitong and Humphrey, Vincent and Konings, Alexandra G. and Wood, Jeffrey D. and Wang, Yujie and Liu, Ke and Wu, Dien and Frankenberg, Christian'
+type: 'preprint'
+year: 2026
+publication: ''
+doi: '10.5194/egusphere-2026-4858'
+materials: ''
+supplement: 'https://doi.org/10.5194/egusphere-2026-4858-supplement'
+orcid_type: 'posted-content'
+toc: false
+---
+
+[Publication record](https://doi.org/10.5194/egusphere-2026-4858)
+
+[Supplement](https://doi.org/10.5194/egusphere-2026-4858-supplement)
