@@ -79,6 +79,55 @@ class PublicationSyncTest(unittest.TestCase):
             for page in (article_page, preprint_page, manual_page):
                 self.assertEqual(page.read_text(encoding="utf-8"), "Hand-edited page\n")
 
+    def test_curated_exclusions_do_not_block_unrelated_older_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bib = root / "publications.bib"
+            older = "10.1234/older"
+            excluded = [
+                "10.22541/essoar.170923255.57545328/v1",
+                "10.5194/amt-2016-175",
+                "10.5194/amtd-8-6217-2015",
+                "10.5194/amtd-7-7641-2014",
+                "10.5194/amtd-6-5881-2013",
+                "10.1002/essoar.10500358.1",
+                "10.5194/egusphere-2026-4858-supplement",
+            ]
+            works = {"group": [
+                *[publication(" https://doi.org/" + doi.upper() + " ", "preprint") for doi in excluded],
+                publication(older, "journal-article"),
+            ]}
+            metadata = {"title": ["An older article"], "issued": {"date-parts": [[1999]]}}
+            argv = ["orcid_sync", "--orcid", "test", "--bib-file", str(bib),
+                    "--publications-dir", str(root), "--no-qmd", "--unpaywall-email", ""]
+            with patch.object(orcid_sync, "get_orcid_works", return_value=works), \
+                    patch.object(orcid_sync, "fetch_crossref", return_value=metadata) as fetch, \
+                    patch.object(sys, "argv", argv):
+                orcid_sync.main()
+                first_bib = bib.read_bytes()
+                orcid_sync.main()
+                fetch.assert_called_once_with(older)
+            self.assertEqual(bib.read_bytes(), first_bib)
+            self.assertEqual([e["doi"] for e in read_entries(bib)], [older])
+
+    def test_explicit_supplement_is_linked_without_its_own_bib_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bib = root / "publications.bib"
+            doi = "10.5194/egusphere-2026-4858"
+            supplement_url = "https://doi.org/" + doi + "-supplement"
+            bib.write_text(
+                "@article{parent, doi={" + doi + "}, year={2026}, "
+                "orcid_type={preprint}, supplement={" + supplement_url + "}}",
+                encoding="utf-8",
+            )
+            preprints = root / "preprints"
+            with patch.object(sys, "argv", ["parsePubs", "--bib", str(bib), "--out-dir", str(root),
+                                           "--preprints-dir", str(preprints), "--include-preprints"]):
+                parsePubs.main()
+            self.assertEqual(list(root.rglob("*.qmd")), [preprints / "parent.qmd"])
+            self.assertIn(f"supplement: '{supplement_url}'", (preprints / "parent.qmd").read_text())
+
     def test_legacy_duplicate_ids_keep_both_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
             bib = Path(tmp) / "duplicates.bib"

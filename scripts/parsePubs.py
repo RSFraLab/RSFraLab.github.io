@@ -282,8 +282,8 @@ def main() -> None:
 
         doi = (entry.get("doi") or "").lower()
 
-        supplement_link = ""
-        if doi:
+        supplement_link = entry.get("supplement") or ""
+        if doi and not supplement_link:
             supplement_doi = supplements_by_base.get(doi, "")
             if supplement_doi:
                 supplement_link = f"https://doi.org/{supplement_doi}"
