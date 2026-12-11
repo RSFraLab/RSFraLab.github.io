@@ -1,0 +1,16 @@
+---
+title: 'Attributing 2019–2024 methane growth using TROPOMI satellite observations'
+author: 'He, Megan and Jacob, Daniel J. and Estrada, Lucas A. and Varon, Daniel J. and Sulprizio, Melissa and Balasus, Nicholas and East, James D. and Penn, Elise and Pendergrass, Drew C. and Chen, Zichong and Mooring, Todd A. and Maasakkers, Joannes D. and Brodrick, Philip G. and Frankenberg, Christian and Bowman, Kevin W. and Bruhwiler, Lori'
+type: 'journal-article'
+year: 2026
+publication: 'Science Advances'
+doi: '10.1126/sciadv.adz9007'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: The authors use TROPOMI observations and atmospheric inversions to separate the contributions of emissions and atmospheric removal to the global methane rise from 2019 to 2024.

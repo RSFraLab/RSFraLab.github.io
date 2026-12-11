@@ -1,0 +1,16 @@
+---
+title: 'Shifting from plant functional types to traits: Enhancing biodiversity representation in land surface models'
+author: 'Braghiere, Renato K. and Wang, Yujie and Liu, Ke and Chadwick, K. Dana and Brodrick, Philip G. and Shiklomanov, Alexey N. and Schneider, Fabian D. and Ferraz, Antonio and Zheng, Ting and Queally, Natalie and Townsend, Philip A. and Schimel, David and Frankenberg, Christian'
+type: 'journal-article'
+year: 2026
+publication: 'Ecosphere'
+doi: '10.1002/ecs2.70790'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: The study compares plant-functional-type and trait-based land modeling using airborne imaging spectroscopy from the SHIFT campaign. The trait-based simulation better represented spatial heterogeneity and seasonal patterns, while both approaches had similar agreement with satellite fluorescence.
