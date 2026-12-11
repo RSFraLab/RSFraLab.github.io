@@ -1,0 +1,14 @@
+---
+title: 'Satellite Remote Sensing of Methane Point Sources: A Review of Capabilities and Applications'
+author: 'Cusworth, Daniel and Varon, Daniel and Jervis, Dylan and McKeever, Jason and Turner, Alexander and Frankenberg, Christian and Worden, John and Thorpe, Andrew and Fahlen, Jay and Pandey, Sudhanshu and Maasakkers, Joannes and Aben, Ilse and Eldering, Annmarie and Duren, Riley and Conrad, Bradley and Scarpelli, Tia and Bon, Daniel and Huffman, Mackenzie and Irakulis-Loitxate, Itziar and Guanter, Luis and Schroeder, Jason and Hmiel, Benjamin and Sherwin, Evan and Crowell, Sean and Kort, Eric and Brandt, Adam and Reuland, Frances and Sargent, Maryann and East, James and Jacob, Daniel'
+type: 'preprint'
+year: 2026
+publication: ''
+doi: '10.5194/egusphere-2026-6060'
+materials: ''
+supplement: ''
+orcid_type: 'posted-content'
+toc: false
+---
+
+[Publication record](https://doi.org/10.5194/egusphere-2026-6060)

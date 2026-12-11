@@ -17,6 +17,25 @@ CROSSREF_API = "https://api.crossref.org/works"
 UNPAYWALL_API = "https://api.unpaywall.org/v2"
 
 
+# Reviewed in ORCID preview #47. Suppress only these exact DOIs, not
+# preprints by category or papers by year. The values document where each
+# record is represented in the curated bibliography/site.
+IMPORT_EXCLUSIONS = {
+    "10.22541/essoar.170923255.57545328/v1": "10.1029/2024gl108791",
+    "10.5194/amt-2016-175": "10.5194/amt-10-2759-2017",
+    "10.5194/amtd-8-6217-2015": "10.5194/amt-9-683-2016",
+    "10.5194/amtd-7-7641-2014": "10.5194/amt-8-301-2015",
+    "10.5194/amtd-6-5881-2013": "10.5194/amt-6-2851-2013",
+    "10.1002/essoar.10500358.1": "10.1029/2018jg004883",
+    # Linked from the preprint, not an independent publication.
+    "10.5194/egusphere-2026-4858-supplement": "10.5194/egusphere-2026-4858",
+}
+
+
+def normalize_doi(value: str) -> str:
+    return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", value.strip().lower())
+
+
 def slugify(value: str) -> str:
     value = value.lower()
     value = re.sub(r"[^a-z0-9]+", "-", value)
@@ -39,9 +58,9 @@ def load_existing_dois(publications_dir: Path) -> set:
             continue
         for line in content.splitlines():
             if line.lower().startswith("doi:"):
-                doi = line.split(":", 1)[1].strip().strip("\"'")
+                doi = normalize_doi(line.split(":", 1)[1].strip().strip("\"'"))
                 if doi:
-                    dois.add(doi.lower())
+                    dois.add(doi)
                 break
     return dois
 
@@ -62,9 +81,9 @@ def extract_dois(works: dict) -> dict:
             external_ids = external_ids_block.get("external-id", []) if isinstance(external_ids_block, dict) else []
             for ext in external_ids:
                 if ext.get("external-id-type", "").lower() == "doi":
-                    doi = (ext.get("external-id-value") or "").strip()
+                    doi = normalize_doi(ext.get("external-id-value") or "")
                     if doi:
-                        dois[doi.lower()] = (summary.get("type") or "").strip()
+                        dois[doi] = (summary.get("type") or "").strip()
     return dois
 
 
@@ -229,14 +248,17 @@ def main() -> None:
         used_ids.update(qmd.stem.lower() for qmd in publications_dir.rglob("*.qmd"))
         if bib_path and bib_path.exists():
             entries = read_entries(bib_path)
-            existing_dois.update(e["doi"].strip().lower() for e in entries if e.get("doi"))
+            existing_dois.update(normalize_doi(e["doi"]) for e in entries if e.get("doi"))
             used_ids.update(slugify(e["ID"]) or "publication" for e in entries)
     works = get_orcid_works(args.orcid)
     doi_map = extract_dois(works)
 
     new_records = []
     for doi, orcid_type in doi_map.items():
-        if doi.lower() in existing_dois:
+        if doi in IMPORT_EXCLUSIONS:
+            print(f"Skipping curated exclusion {doi} (see {IMPORT_EXCLUSIONS[doi]}).")
+            continue
+        if doi in existing_dois:
             continue
         try:
             message = fetch_crossref(doi)

@@ -1,0 +1,14 @@
+---
+title: 'Soil moisture–atmosphere feedback dominates land carbon uptake variability'
+author: 'Humphrey, Vincent and Berg, Alexis and Ciais, Philippe and Gentine, Pierre and Jung, Martin and Reichstein, Markus and Seneviratne, Sonia I. and Frankenberg, Christian'
+type: 'journal-article'
+year: 2021
+publication: 'Nature'
+doi: '10.1038/s41586-021-03325-5'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1038/s41586-021-03325-5)

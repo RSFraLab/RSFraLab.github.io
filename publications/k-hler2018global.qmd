@@ -1,0 +1,14 @@
+---
+title: 'Global Retrievals of Solar‐Induced Chlorophyll Fluorescence With TROPOMI: First Results and Intersensor Comparison to OCO‐2'
+author: 'Köhler, Philipp and Frankenberg, Christian and Magney, Troy S. and Guanter, Luis and Joiner, Joanna and Landgraf, Jochen'
+type: 'journal-article'
+year: 2018
+publication: 'Geophysical Research Letters'
+doi: '10.1029/2018gl079031'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2018gl079031)

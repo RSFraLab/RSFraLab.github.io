@@ -1,0 +1,14 @@
+---
+title: 'The Importance of Hyperspectral Soil Albedo Information for Improving Earth System Model Projections'
+author: 'Braghiere, R. K. and Wang, Y. and Gagné‐Landmann, A. and Brodrick, P. G. and Bloom, A. A. and Norton, A. J. and Ma, S. and Levine, P. and Longo, M. and Deck, K. and Gentine, P. and Worden, J. R. and Frankenberg, C. and Schneider, T.'
+type: 'journal-article'
+year: 2023
+publication: 'AGU Advances'
+doi: '10.1029/2023av000910'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2023av000910)

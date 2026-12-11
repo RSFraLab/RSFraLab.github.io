@@ -1,0 +1,14 @@
+---
+title: 'Spatial covariation between solar-induced fluorescence and vegetation indices from Arctic-Boreal landscapes'
+author: 'Maguire, Andrew J and Eitel, Jan U H and Magney, Troy S and Frankenberg, Christian and Köhler, Philipp and Orcutt, Erica L and Parazoo, Nicholas C and Pavlick, Ryan and Pierrat, Zoe A'
+type: 'journal-article'
+year: 2021
+publication: 'Environmental Research Letters'
+doi: '10.1088/1748-9326/ac188a'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1088/1748-9326/ac188a)
