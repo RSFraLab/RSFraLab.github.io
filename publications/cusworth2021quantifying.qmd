@@ -1,0 +1,14 @@
+---
+title: 'Quantifying Global Power Plant Carbon Dioxide Emissions With Imaging Spectroscopy'
+author: 'Cusworth, Daniel H. and Duren, Riley M. and Thorpe, Andrew K. and Eastwood, Michael L. and Green, Robert O. and Dennison, Philip E. and Frankenberg, Christian and Heckler, Joseph W. and Asner, Gregory P. and Miller, Charles E.'
+type: 'journal-article'
+year: 2021
+publication: 'AGU Advances'
+doi: '10.1029/2020av000350'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2020av000350)

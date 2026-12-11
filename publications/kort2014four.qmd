@@ -1,0 +1,14 @@
+---
+title: 'Four corners: The largest US methane anomaly viewed from space'
+author: 'Kort, Eric A. and Frankenberg, Christian and Costigan, Keeley R. and Lindenmaier, Rodica and Dubey, Manvendra K. and Wunch, Debra'
+type: 'journal-article'
+year: 2014
+publication: 'Geophysical Research Letters'
+doi: '10.1002/2014gl061503'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1002/2014gl061503)

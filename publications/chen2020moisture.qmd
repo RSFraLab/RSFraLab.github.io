@@ -1,0 +1,14 @@
+---
+title: 'Moisture availability mediates the relationship between terrestrial gross primary production and solar‐induced chlorophyll fluorescence: Insights from global‐scale variations'
+author: 'Chen, Anping and Mao, Jiafu and Ricciuto, Daniel and Xiao, Jingfeng and Frankenberg, Christian and Li, Xing and Thornton, Peter E. and Gu, Lianhong and Knapp, Alan K.'
+type: 'journal-article'
+year: 2020
+publication: 'Global Change Biology'
+doi: '10.1111/gcb.15373'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1111/gcb.15373)

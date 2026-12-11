@@ -1,0 +1,14 @@
+---
+title: 'Detection and quantification of CH4 plumes using the WFM-DOAS retrieval on AVIRIS-NG hyperspectral data'
+author: 'Borchardt, Jakob and Gerilowski, Konstantin and Krautwurst, Sven and Bovensmann, Heinrich and Thorpe, Andrew K. and Thompson, David R. and Frankenberg, Christian and Miller, Charles E. and Duren, Riley M. and Burrows, John Philip'
+type: 'journal-article'
+year: 2021
+publication: 'Atmospheric Measurement Techniques'
+doi: '10.5194/amt-14-1267-2021'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.5194/amt-14-1267-2021)

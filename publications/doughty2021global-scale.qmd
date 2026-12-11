@@ -1,0 +1,14 @@
+---
+title: 'Global‐Scale Consistency of Spaceborne Vegetation Indices, Chlorophyll Fluorescence, and Photosynthesis'
+author: 'Doughty, Russell and Xiao, Xiangming and Köhler, Philipp and Frankenberg, Christian and Qin, Yuanwei and Wu, Xiaocui and Ma, Shuang and Moore, Berrien'
+type: 'journal-article'
+year: 2021
+publication: 'Journal of Geophysical Research: Biogeosciences'
+doi: '10.1029/2020jg006136'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2020jg006136)

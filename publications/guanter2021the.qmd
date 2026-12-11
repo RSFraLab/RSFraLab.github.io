@@ -1,0 +1,14 @@
+---
+title: 'The TROPOSIF global sun-induced fluorescence dataset from the Sentinel-5P TROPOMI mission'
+author: 'Guanter, Luis and Bacour, Cédric and Schneider, Andreas and Aben, Ilse and van Kempen, Tim A. and Maignan, Fabienne and Retscher, Christian and Köhler, Philipp and Frankenberg, Christian and Joiner, Joanna and Zhang, Yongguang'
+type: 'journal-article'
+year: 2021
+publication: 'Earth System Science Data'
+doi: '10.5194/essd-13-5423-2021'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.5194/essd-13-5423-2021)

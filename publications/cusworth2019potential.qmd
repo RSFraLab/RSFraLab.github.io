@@ -1,0 +1,14 @@
+---
+title: 'Potential of next-generation imaging spectrometers to detect and quantify methane point sources from space'
+author: 'Cusworth, Daniel H. and Jacob, Daniel J. and Varon, Daniel J. and Chan Miller, Christopher and Liu, Xiong and Chance, Kelly and Thorpe, Andrew K. and Duren, Riley M. and Miller, Charles E. and Thompson, David R. and Frankenberg, Christian and Guanter, Luis and Randles, Cynthia A.'
+type: 'journal-article'
+year: 2019
+publication: 'Atmospheric Measurement Techniques'
+doi: '10.5194/amt-12-5655-2019'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.5194/amt-12-5655-2019)

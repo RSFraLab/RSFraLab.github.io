@@ -1,0 +1,14 @@
+---
+title: 'Methane retrievals from Greenhouse Gases Observing Satellite (GOSAT) shortwave infrared measurements: Performance comparison of proxy and physics retrieval algorithms'
+author: 'Schepers, D. and Guerlet, S. and Butz, A. and Landgraf, J. and Frankenberg, C. and Hasekamp, O. and Blavier, J.‐F. and Deutscher, N. M. and Griffith, D. W. T. and Hase, F. and Kyro, E. and Morino, I. and Sherlock, V. and Sussmann, R. and Aben, I.'
+type: 'journal-article'
+year: 2012
+publication: 'Journal of Geophysical Research: Atmospheres'
+doi: '10.1029/2012jd017549'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2012jd017549)

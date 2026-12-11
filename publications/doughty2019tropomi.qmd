@@ -1,0 +1,14 @@
+---
+title: 'TROPOMI reveals dry-season increase of solar-induced chlorophyll fluorescence in the Amazon forest'
+author: 'Doughty, Russell and Köhler, Philipp and Frankenberg, Christian and Magney, Troy S. and Xiao, Xiangming and Qin, Yuanwei and Wu, Xiaocui and Moore, Berrien'
+type: 'journal-article'
+year: 2019
+publication: 'Proceedings of the National Academy of Sciences'
+doi: '10.1073/pnas.1908157116'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1073/pnas.1908157116)

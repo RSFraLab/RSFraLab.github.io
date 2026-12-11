@@ -1,0 +1,14 @@
+---
+title: 'Mineral Luminescence Observed From Space'
+author: 'Köhler, Philipp and Fischer, Woodward W. and Rossman, George R. and Grotzinger, John P. and Doughty, Russell and Wang, Yujie and Yin, Yi and Frankenberg, Christian'
+type: 'journal-article'
+year: 2021
+publication: 'Geophysical Research Letters'
+doi: '10.1029/2021gl095227'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2021gl095227)

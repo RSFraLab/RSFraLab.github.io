@@ -1,0 +1,14 @@
+---
+title: 'Asian monsoon hydrometeorology from TES and SCIAMACHY water vapor isotope measurements and LMDZ simulations: Implications for speleothem climate record interpretation'
+author: 'Lee, Jung‐Eun and Risi, Camille and Fung, Inez and Worden, John and Scheepmaker, Remco A. and Lintner, Benjamin and Frankenberg, Christian'
+type: 'journal-article'
+year: 2012
+publication: 'Journal of Geophysical Research: Atmospheres'
+doi: '10.1029/2011jd017133'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+[Publication record](https://doi.org/10.1029/2011jd017133)
