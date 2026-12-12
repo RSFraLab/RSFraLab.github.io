@@ -14,7 +14,7 @@ Install the repository's Python dependencies:
 python -m pip install -r requirements.txt
 ```
 
-The weekly **ORCID Sync** action adds previously unseen DOIs from ORCID and
+The manual **ORCID Sync** action adds previously unseen DOIs from ORCID and
 Crossref without rewriting existing citations or publication pages. To preview
 it on GitHub, choose **Actions → ORCID Sync → Run workflow** and leave
 **Preview changes without committing or publishing** checked.
