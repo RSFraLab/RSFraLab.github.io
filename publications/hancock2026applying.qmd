@@ -1,0 +1,16 @@
+---
+title: 'Applying satellite observations to improve bottom-up national emission inventories for methane: application to Colombia'
+author: 'Hancock, Sarah E. and Jacob, Daniel J. and Jimenez, Rodrigo and Ardila, Andrés and Morales-Rincon, Luis and Rojas, Néstor and Estrada, Lucas A. and Balasus, Nicholas and East, James D. and Sulprizio, Melissa P. and Wang, Xiaolin and France, James L. and Potyk, Lauren and Penn, Elise and Chen, Zichong and Varon, Daniel J. and Frankenberg, Christian and Baranski, Marci and Calcan, Andreea and Parker, Robert J.'
+type: 'journal-article'
+year: 2026
+publication: 'Atmospheric Chemistry and Physics'
+doi: '10.5194/acp-26-10455-2026'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: The authors combine Colombia’s national emissions inventory with satellite and airborne data to estimate methane emissions in 2023. The inversion separates wetland and human sources and informs recommended updates to the inventory.
