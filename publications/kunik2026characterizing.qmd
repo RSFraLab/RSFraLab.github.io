@@ -1,0 +1,16 @@
+---
+title: 'Characterizing effects of tree mortality from wildfire and bark beetles using satellite observations of solar-induced chlorophyll fluorescence'
+author: 'Kunik, Lewis and Bowling, David R. and Raczka, Brett and Hicke, Jeffrey A. and Frankenberg, Christian and Cheng, Rui and Slaton, Michèle R. and Lin, John C.'
+type: 'journal-article'
+year: 2026
+publication: 'Remote Sensing of Environment'
+doi: '10.1016/j.rse.2026.115550'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: The authors compare TROPOMI solar-induced fluorescence in western U.S. forests affected by fires and bark beetles with matched controls. They find declines after wildfire and persistent reductions associated with moderate-to-severe beetle damage.

@@ -1,0 +1,16 @@
+---
+title: 'Sensing Plant Photosynthesis Using Solar-Induced Chlorophyll Fluorescence: From Chloroplasts to the Globe'
+author: 'Yang, Xi and Guan, Kaiyu and Chen, Min and Johnson, Jennifer E. and Li, Rong and Kimm, Hyungsuk and Wu, Genghong and Kim, Jongmin and Dashti, Hamid and Wang, Sheng and Lerdau, Manuel and Frankenberg, Christian and Berry, Joseph A.'
+type: 'journal-article'
+year: 2026
+publication: 'Annual Review of Plant Biology'
+doi: '10.1146/annurev-arplant-090324-115537'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: This review examines how plant physiology, environmental conditions, and viewing geometry shape the relationship between solar-induced fluorescence and photosynthesis, from leaves to satellite observations.

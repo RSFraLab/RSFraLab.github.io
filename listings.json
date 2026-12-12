@@ -2,10 +2,15 @@
   {
     "listing": "/publications.html",
     "items": [
+      "/publications/braghiere2026shifting.html",
       "/publications/deck2026climaland.html",
+      "/publications/hancock2026applying.html",
+      "/publications/he2026attributing.html",
+      "/publications/kunik2026characterizing.html",
       "/publications/liu2026heterogeneous.html",
       "/publications/ort2026airborne.html",
       "/publications/plewa2026amt.html",
+      "/publications/yang2026sensing.html",
       "/publications/yao2026improved.html",
       "/publications/yoon2026inferring.html",
       "/publications/preprints/cusworth2026satellite.html",
@@ -44,6 +49,7 @@
       "/publications/braghiere2023the.html",
       "/publications/braghiere2023tipping.html",
       "/publications/gerlein-safdi2023algae.html",
+      "/publications/he2023weekly.html",
       "/publications/holtzman2023constraining.html",
       "/publications/humphrey2023continuous.html",
       "/publications/kunik2023satellite-based.html",
@@ -291,12 +297,6 @@
     ]
   },
   {
-    "listing": "/tutorials.html",
-    "items": [
-      "/Tutorials/sif-retrieval.html"
-    ]
-  },
-  {
     "listing": "/blogs.html",
     "items": [
       "/BlogPosts/BeyondVisible.html",
@@ -304,6 +304,12 @@
       "/BlogPosts/vod_blog_March19.html",
       "/BlogPosts/Carbon-I.html",
       "/BlogPosts/BlogQuarto.html"
+    ]
+  },
+  {
+    "listing": "/tutorials.html",
+    "items": [
+      "/Tutorials/sif-retrieval.html"
     ]
   },
   {
