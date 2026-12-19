@@ -74,6 +74,7 @@
       "/publications/he2022marked.html",
       "/publications/he2022remote-sensing.html",
       "/publications/jacob2022quantifying.html",
+      "/publications/jeyaram2022vsmartmom.html",
       "/publications/jongaramrungruang2022methanet.html",
       "/publications/li2022representation.html",
       "/publications/pierrat2022diurnal.html",
@@ -297,6 +298,12 @@
     ]
   },
   {
+    "listing": "/tutorials.html",
+    "items": [
+      "/Tutorials/sif-retrieval.html"
+    ]
+  },
+  {
     "listing": "/blogs.html",
     "items": [
       "/BlogPosts/BeyondVisible.html",
@@ -304,12 +311,6 @@
       "/BlogPosts/vod_blog_March19.html",
       "/BlogPosts/Carbon-I.html",
       "/BlogPosts/BlogQuarto.html"
-    ]
-  },
-  {
-    "listing": "/tutorials.html",
-    "items": [
-      "/Tutorials/sif-retrieval.html"
     ]
   },
   {
