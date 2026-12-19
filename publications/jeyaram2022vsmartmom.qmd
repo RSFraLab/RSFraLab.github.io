@@ -1,0 +1,16 @@
+---
+title: 'vSmartMOM.jl: an Open-Source Julia Package for Atmospheric Radiative Transfer and Remote Sensing Tools'
+author: 'Jeyaram, Rupesh and Sanghavi, Suniti and Frankenberg, Christian'
+type: 'journal-article'
+year: 2022
+publication: 'Journal of Open Source Software'
+doi: '10.21105/joss.04575'
+materials: ''
+supplement: ''
+orcid_type: 'journal-article'
+toc: false
+---
+
+## Abstract
+
+Summary: vSmartMOM.jl is an open-source Julia package for modeling atmospheric radiative transfer and remote sensing. It provides tools for molecular absorption, aerosol scattering, and simulating polarized radiation in scattering atmospheres.
